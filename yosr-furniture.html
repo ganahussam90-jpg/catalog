@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yosr Furniture | يسر للأثاث</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --gold:#C8A96E;
+  --gold2:#E2C98A;
+  --gold3:#9A7A40;
+  --dark:#141210;
+  --dark2:#1E1A14;
+  --dark3:#2A2318;
+  --cream:#F8F2E8;
+  --cream2:#EDE4D4;
+  --cream3:#DDD0BA;
+  --text:#1E1A14;
+  --muted:#8A7A62;
+  --white:#FDFBF7;
+}
+html { scroll-behavior: smooth; }
+body { font-family:'Cairo',sans-serif; background:var(--white); color:var(--text); overflow-x:hidden; }
+
+/* ===== NAV ===== */
+nav {
+  position:fixed; top:0; right:0; left:0; z-index:999;
+  background:rgba(20,18,16,0.97);
+  backdrop-filter:blur(20px);
+  height:68px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2.5rem;
+  border-bottom:1px solid rgba(200,169,110,0.15);
+}
+.logo {
+  font-family:'Tajawal',sans-serif;
+  font-size:1.5rem; font-weight:900;
+  color:var(--gold); letter-spacing:1px;
+}
+.logo span { color:rgba(255,255,255,0.85); font-weight:400; font-size:1rem; margin-right:4px; }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  color:rgba(255,255,255,0.6); text-decoration:none;
+  font-size:0.9rem; font-weight:500; transition:color .2s;
+}
+.nav-links a:hover { color:var(--gold); }
+.nav-cta {
+  background:var(--gold); color:var(--dark) !important;
+  padding:9px 22px; border-radius:3px;
+  font-weight:800 !important; font-size:0.85rem !important;
+  transition:background .2s !important;
+}
+.nav-cta:hover { background:var(--gold2) !important; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { display:block; width:24px; height:2px; background:var(--gold); border-radius:2px; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height:100vh;
+  background:var(--dark);
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:100px 2rem 4rem;
+  position:relative; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 70%, rgba(200,169,110,0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 20%, rgba(200,169,110,0.05) 0%, transparent 60%);
+}
+.hero-grid {
+  position:absolute; inset:0; opacity:0.03;
+  background-image:
+    linear-gradient(var(--gold) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.hero-content { position:relative; z-index:1; max-width:720px; animation:fadeUp .8s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid rgba(200,169,110,0.35);
+  color:var(--gold); font-size:0.75rem; font-weight:700;
+  padding:7px 20px; border-radius:999px; letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:1.8rem;
+  background:rgba(200,169,110,0.07);
+  animation:fadeUp .8s .1s ease both;
+}
+.hero h1 {
+  font-family:'Tajawal',sans-serif;
+  font-size:clamp(2.8rem,7vw,5rem); font-weight:900;
+  color:var(--white); line-height:1.1; margin-bottom:1.2rem;
+  animation:fadeUp .8s .2s ease both;
+}
+.hero h1 em { color:var(--gold); font-style:normal; display:block; }
+.hero p {
+  font-size:1.05rem; color:rgba(255,255,255,0.5);
+  line-height:1.9; margin-bottom:2.5rem;
+  animation:fadeUp .8s .3s ease both;
+}
+.hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; animation:fadeUp .8s .4s ease both; }
+.btn-gold {
+  background:var(--gold); color:var(--dark);
+  padding:15px 36px; border:none; border-radius:3px;
+  font-family:'Cairo',sans-serif; font-size:1rem; font-weight:800;
+  cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block;
+}
+.btn-gold:hover { background:var(--gold2); transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,169,110,0.3); }
+.btn-ghost {
+  background:transparent; color:rgba(255,255,255,0.8);
+  padding:15px 36px; border:1px solid rgba(255,255,255,0.2); border-radius:3px;
+  font-family:'Cairo',sans-serif; font-size:1rem; font-weight:600;
+  cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block;
+}
+.btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+.hero-stats {
+  display:flex; gap:3rem; justify-content:center; margin-top:4rem;
+  padding-top:3rem; border-top:1px solid rgba(255,255,255,0.07);
+  animation:fadeUp .8s .5s ease both;
+}
+.stat-num {
+  font-family:'Tajawal',sans-serif; font-size:2rem; font-weight:900;
+  color:var(--gold);
+}
+.stat-label { font-size:0.8rem; color:rgba(255,255,255,0.4); margin-top:2px; }
+
+/* ===== SECTION SHARED ===== */
+.section-wrap { max-width:1200px; margin:0 auto; }
+.section-head { margin-bottom:2.5rem; }
+.section-eyebrow {
+  display:flex; align-items:center; gap:10px; margin-bottom:10px;
+}
+.eyebrow-line { height:2px; width:36px; background:var(--gold); }
+.eyebrow-text {
+  font-size:0.72rem; font-weight:800; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--gold);
+}
+.section-title {
+  font-family:'Tajawal',sans-serif;
+  font-size:clamp(1.8rem,4vw,2.8rem); font-weight:900;
+  color:var(--text); line-height:1.2;
+}
+.section-title.white { color:var(--white); }
+.section-sub { color:var(--muted); font-size:0.95rem; line-height:1.8; margin-top:8px; }
+.section-sub.white { color:rgba(255,255,255,0.5); }
+
+/* ===== CATALOG ===== */
+#catalog { padding:90px 2rem; background:var(--cream); }
+.catalog-top {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  flex-wrap:wrap; gap:1rem; margin-bottom:2rem;
+}
+.filters {
+  display:flex; flex-wrap:wrap; gap:8px; margin-bottom:2rem;
+}
+.f-btn {
+  padding:8px 18px;
+  border:1.5px solid var(--cream3); background:var(--white);
+  border-radius:999px;
+  font-family:'Cairo',sans-serif; font-size:0.82rem; font-weight:700;
+  color:var(--muted); cursor:pointer; transition:all .2s;
+}
+.f-btn:hover, .f-btn.active {
+  border-color:var(--gold); background:var(--gold); color:var(--dark);
+}
+.catalog-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:1.25rem;
+}
+.c-card {
+  background:var(--white); border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  transition:all .25s; cursor:pointer;
+}
+.c-card:hover { transform:translateY(-5px); box-shadow:0 12px 36px rgba(0,0,0,0.12); }
+.c-img {
+  width:100%; aspect-ratio:4/3; object-fit:cover; display:block;
+}
+.c-placeholder {
+  width:100%; aspect-ratio:4/3;
+  background:linear-gradient(135deg,var(--cream2),var(--cream));
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px;
+}
+.c-placeholder-icon { font-size:3rem; opacity:.4; }
+.c-placeholder-text { font-size:0.78rem; font-weight:700; color:var(--gold); letter-spacing:1px; }
+.c-body { padding:16px; }
+.c-cat {
+  font-size:0.68rem; font-weight:800; letter-spacing:2px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:4px;
+}
+.c-name { font-size:1rem; font-weight:800; color:var(--text); margin-bottom:4px; }
+.c-desc { font-size:0.8rem; color:var(--muted); line-height:1.6; margin-bottom:14px; }
+.c-footer { display:flex; align-items:center; justify-content:space-between; }
+.c-price { font-size:1.05rem; font-weight:900; color:var(--gold3); }
+.c-price small { font-size:0.72rem; font-weight:400; color:var(--muted); }
+.c-action {
+  background:var(--dark); color:var(--gold);
+  border:none; border-radius:3px;
+  padding:8px 16px;
+  font-family:'Cairo',sans-serif; font-size:0.8rem; font-weight:800;
+  cursor:pointer; transition:all .2s;
+}
+.c-action:hover { background:var(--gold); color:var(--dark); }
+
+/* ===== HOW IT WORKS ===== */
+#how { padding:90px 2rem; background:var(--white); }
+.steps-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2rem; margin-top:3rem; }
+.step-card { text-align:center; padding:2rem 1.5rem; }
+.step-num {
+  width:56px; height:56px;
+  background:rgba(200,169,110,0.12);
+  border:2px solid var(--gold);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Tajawal',sans-serif; font-size:1.3rem; font-weight:900;
+  color:var(--gold); margin:0 auto 1.2rem;
+}
+.step-title { font-size:1rem; font-weight:800; margin-bottom:8px; }
+.step-desc { font-size:0.85rem; color:var(--muted); line-height:1.8; }
+
+/* ===== FORM ===== */
+#contact { padding:90px 2rem; background:var(--dark2); }
+.form-wrapper {
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:5rem; align-items:center;
+}
+.form-features { margin-top:2rem; display:flex; flex-direction:column; gap:14px; }
+.feat-row { display:flex; align-items:center; gap:12px; }
+.feat-icon {
+  width:38px; height:38px;
+  background:rgba(200,169,110,0.1);
+  border:1px solid rgba(200,169,110,0.25);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; flex-shrink:0;
+}
+.feat-txt { font-size:0.88rem; color:rgba(255,255,255,0.6); }
+.form-box {
+  background:var(--white); border-radius:10px;
+  padding:2.5rem;
+  box-shadow:0 24px 64px rgba(0,0,0,0.35);
+}
+.form-box-title {
+  font-family:'Tajawal',sans-serif; font-size:1.4rem; font-weight:900;
+  color:var(--text); margin-bottom:4px;
+}
+.form-box-sub { font-size:0.82rem; color:var(--muted); margin-bottom:1.8rem; }
+/* progress */
+.progress-bar { display:flex; gap:6px; margin-bottom:2rem; }
+.prog-step {
+  flex:1; height:4px; border-radius:2px;
+  background:var(--cream3); transition:background .3s;
+}
+.prog-step.active { background:var(--gold); }
+.prog-step.done { background:var(--gold3); }
+/* question */
+.q-block { display:none; }
+.q-block.show { display:block; animation:fadeUp .3s ease both; }
+.q-eye { font-size:0.68rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+.q-text { font-size:1.05rem; font-weight:800; color:var(--text); margin-bottom:1.2rem; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:1.2rem; }
+.opt {
+  padding:14px 10px; border:1.5px solid var(--cream3);
+  border-radius:6px; background:var(--white);
+  font-family:'Cairo',sans-serif; font-size:0.85rem; font-weight:700;
+  color:var(--text); cursor:pointer; transition:all .2s;
+  text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px;
+}
+.opt .o-icon { font-size:1.5rem; }
+.opt:hover, .opt.picked { border-color:var(--gold); background:rgba(200,169,110,0.08); color:var(--gold3); }
+/* inputs */
+.inp {
+  width:100%; padding:13px 16px;
+  border:1.5px solid var(--cream3); border-radius:5px;
+  font-family:'Cairo',sans-serif; font-size:0.95rem;
+  color:var(--text); background:var(--white);
+  outline:none; transition:border-color .2s;
+  margin-bottom:10px; display:block;
+}
+.inp:focus { border-color:var(--gold); }
+.inp::placeholder { color:var(--muted); }
+.inp-note { font-size:0.75rem; color:var(--muted); margin-bottom:1rem; }
+/* nav btns */
+.form-nav { display:flex; gap:10px; }
+.btn-next {
+  flex:1; background:var(--gold); color:var(--dark);
+  padding:13px; border:none; border-radius:4px;
+  font-family:'Cairo',sans-serif; font-size:0.95rem; font-weight:800;
+  cursor:pointer; transition:all .2s;
+}
+.btn-next:hover { background:var(--gold2); }
+.btn-back {
+  background:transparent; color:var(--muted);
+  padding:13px 20px; border:1.5px solid var(--cream3); border-radius:4px;
+  font-family:'Cairo',sans-serif; font-size:0.9rem; font-weight:700;
+  cursor:pointer; transition:all .2s;
+}
+.btn-back:hover { border-color:var(--gold); color:var(--gold3); }
+/* success */
+.success-box { text-align:center; display:none; }
+.success-box.show { display:block; animation:fadeUp .4s ease both; }
+.success-icon { font-size:3.5rem; margin-bottom:1rem; }
+.success-title { font-family:'Tajawal',sans-serif; font-size:1.4rem; font-weight:900; color:var(--text); margin-bottom:8px; }
+.success-sub { font-size:0.88rem; color:var(--muted); line-height:1.8; }
+
+/* ===== ADMIN ===== */
+#admin-panel {
+  display:none; position:fixed; inset:0; z-index:9999;
+  background:rgba(0,0,0,0.8); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center; padding:1rem;
+}
+#admin-panel.open { display:flex; }
+.admin-box {
+  background:var(--white); border-radius:10px;
+  width:100%; max-width:700px; max-height:90vh;
+  overflow-y:auto;
+  box-shadow:0 32px 80px rgba(0,0,0,0.5);
+}
+.admin-head {
+  padding:1.5rem 2rem;
+  border-bottom:1px solid var(--cream3);
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; background:var(--white); z-index:1;
+}
+.admin-title { font-family:'Tajawal',sans-serif; font-size:1.2rem; font-weight:900; }
+.admin-close {
+  background:var(--cream2); border:none; border-radius:50%;
+  width:32px; height:32px; cursor:pointer;
+  font-size:1rem; display:flex; align-items:center; justify-content:center;
+}
+.admin-body { padding:1.5rem 2rem; }
+.lead-row {
+  padding:14px 0; border-bottom:1px solid var(--cream2);
+  display:grid; grid-template-columns:auto 1fr auto;
+  gap:1rem; align-items:center;
+}
+.lead-num {
+  width:32px; height:32px; background:var(--gold);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:0.75rem; font-weight:900; color:var(--dark); flex-shrink:0;
+}
+.lead-info .lead-phone { font-size:1rem; font-weight:800; color:var(--text); direction:ltr; }
+.lead-info .lead-details { font-size:0.78rem; color:var(--muted); margin-top:2px; }
+.lead-date { font-size:0.72rem; color:var(--muted); text-align:left; }
+.no-leads { text-align:center; padding:3rem; color:var(--muted); font-size:0.9rem; }
+.admin-export {
+  margin-top:1rem;
+  background:var(--dark); color:var(--gold);
+  border:none; border-radius:4px; padding:11px 24px;
+  font-family:'Cairo',sans-serif; font-size:0.88rem; font-weight:800;
+  cursor:pointer; width:100%; transition:all .2s;
+}
+.admin-export:hover { background:var(--gold); color:var(--dark); }
+
+/* ===== FOOTER ===== */
+footer {
+  background:var(--dark); padding:2.5rem;
+  text-align:center; border-top:1px solid rgba(200,169,110,0.1);
+}
+.footer-logo {
+  font-family:'Tajawal',sans-serif; font-size:1.4rem; font-weight:900;
+  color:var(--gold); margin-bottom:8px;
+}
+footer p { font-size:0.8rem; color:rgba(255,255,255,0.3); }
+
+/* ===== ADMIN TRIGGER ===== */
+.admin-trigger {
+  position:fixed; bottom:24px; left:24px; z-index:500;
+  background:var(--dark3); color:var(--gold);
+  border:1px solid rgba(200,169,110,0.2);
+  border-radius:50%; width:48px; height:48px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; cursor:pointer; transition:all .2s;
+  box-shadow:0 4px 16px rgba(0,0,0,0.3);
+}
+.admin-trigger:hover { background:var(--gold); color:var(--dark); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px) {
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .form-wrapper { grid-template-columns:1fr; gap:2.5rem; }
+  .form-left { display:none; }
+  .hero-stats { gap:1.5rem; }
+  .opts { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">يسر<span>للأثاث</span></div>
+  <ul class="nav-links">
+    <li><a href="#catalog">الكتالوج</a></li>
+    <li><a href="#how">إزاي بنشتغل</a></li>
+    <li><a href="#contact" class="nav-cta">اطلب عرض سعر</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.querySelector('.nav-links').style.display='flex'">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ أثاث عالي الجودة</div>
+    <h1>بيتك يستاهل <em>الأحسن</em></h1>
+    <p>أثاث فاخر بأسعار مناسبة للأسرة المصرية — من غرفة النوم للصالون للمطبخ</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn-gold">شوف الكتالوج</a>
+      <a href="#contact" class="btn-ghost">اطلب عرض سعر</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">500+</div><div class="stat-label">عميل راضي</div></div>
+      <div><div class="stat-num">12+</div><div class="stat-label">سنة خبرة</div></div>
+      <div><div class="stat-num">50+</div><div class="stat-label">تصميم مختلف</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+  <div class="section-wrap">
+    <div class="catalog-top">
+      <div class="section-head">
+        <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">كتالوجنا</span></div>
+        <div class="section-title">كل اللي بيتك محتاجه</div>
+        <div class="section-sub">اضغط على أي قطعة عشان تسأل عنها</div>
+      </div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="section-wrap">
+    <div class="section-head" style="text-align:center">
+      <div class="section-eyebrow" style="justify-content:center"><div class="eyebrow-line"></div><span class="eyebrow-text">إزاي بنشتغل</span><div class="eyebrow-line"></div></div>
+      <div class="section-title">3 خطوات بس وأثاثك في بيتك</div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">١</div>
+        <div class="step-title">اختار اللي يعجبك</div>
+        <div class="step-desc">تصفح الكتالوج واختار القطع اللي عايزها — غرف نوم، صالون، مطبخ وأكتر</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٢</div>
+        <div class="step-title">سيبنا رقمك</div>
+        <div class="step-desc">ملي الاستمارة البسيطة في 3 أسئلة بس وسيب رقمك</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٣</div>
+        <div class="step-title">احنا بنكلمك</div>
+        <div class="step-desc">فريقنا هيتواصل معاك في أسرع وقت بعرض سعر مناسب وتوصيل لبيتك</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact">
+  <div class="form-wrapper">
+    <div class="form-left">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">تواصل معانا</span></div>
+      <div class="section-title white">عايز أثاث؟<br>احنا هنا ليك</div>
+      <div class="section-sub white">ملي الاستمارة في ثواني وفريقنا هيتواصل معاك بأفضل عرض</div>
+      <div class="form-features">
+        <div class="feat-row"><div class="feat-icon">🚚</div><div class="feat-txt">توصيل لكل محافظات مصر</div></div>
+        <div class="feat-row"><div class="feat-icon">💰</div><div class="feat-txt">أسعار مناسبة وأقساط مريحة</div></div>
+        <div class="feat-row"><div class="feat-icon">✅</div><div class="feat-txt">ضمان على جميع المنتجات</div></div>
+        <div class="feat-row"><div class="feat-icon">🛠️</div><div class="feat-txt">تركيب مجاني في بيتك</div></div>
+      </div>
+    </div>
+    <div class="form-box">
+      <div class="form-box-title">اطلب عرض سعر</div>
+      <div class="form-box-sub">3 أسئلة بس وهنكون معاك ✨</div>
+      <div class="progress-bar">
+        <div class="prog-step active" id="p1"></div>
+        <div class="prog-step" id="p2"></div>
+        <div class="prog-step" id="p3"></div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="q-block show" id="q1">
+        <div class="q-eye">سؤال ١ من ٣</div>
+        <div class="q-text">إيه الأثاث اللي بتدور عليه؟</div>
+        <div class="opts">
+          <button class="opt" onclick="pickOpt(this,'q1')"><span class="o-icon">🛏️</span>غرفة نوم</button>
+          <button class="opt" onclick="pickOpt(this,'q1')"><span class="o-icon">🛋️</span>صالون / ركنة</button>
+          <button class="opt" onclick="pickOpt(this,'q1')"><span class="o-icon">🍽️</span>سفرة / انتريه</button>
+          <button class="opt" onclick="pickOpt(this,'q1')"><span class="o-icon">🍳</span>مطبخ</button>
+          <button class="opt" onclick="pickOpt(this,'q1')"><span class="o-icon">👶</span>أوضة أطفال</button>
+          <button class="opt" onclick="pickOpt(this,'q1')"><span class="o-icon">🪑</span>أكسسوارات</button>
+        </div>
+        <div class="form-nav">
+          <button class="btn-next" onclick="goNext(1)">التالي ←</button>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-block" id="q2">
+        <div class="q-eye">سؤال ٢ من ٣</div>
+        <div class="q-text">الميزانية التقريبية؟</div>
+        <div class="opts">
+          <button class="opt" onclick="pickOpt(this,'q2')"><span class="o-icon">💵</span>أقل من 5,000 جنيه</button>
+          <button class="opt" onclick="pickOpt(this,'q2')"><span class="o-icon">💵</span>5,000 – 15,000</button>
+          <button class="opt" onclick="pickOpt(this,'q2')"><span class="o-icon">💵</span>15,000 – 30,000</button>
+          <button class="opt" onclick="pickOpt(this,'q2')"><span class="o-icon">💵</span>أكتر من 30,000</button>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack(2)">← رجوع</button>
+          <button class="btn-next" onclick="goNext(2)">التالي ←</button>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-block" id="q3">
+        <div class="q-eye">سؤال ٣ من ٣</div>
+        <div class="q-text">سيبلنا رقمك وهنكلمك فوراً 📞</div>
+        <input class="inp" type="tel" id="phone" placeholder="رقم التليفون (مثال: 01012345678)" dir="ltr">
+        <input class="inp" type="text" id="name" placeholder="الاسم (اختياري)">
+        <div class="inp-note">🔒 بياناتك آمنة معانا ومش هتتشارك مع أي جهة تانية</div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack(3)">← رجوع</button>
+          <button class="btn-next" onclick="submitForm()">ابعت الطلب ✓</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-box" id="successBox">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">تم استلام طلبك!</div>
+        <div class="success-sub">شكراً ليك — فريقنا هيتواصل معاك في أقرب وقت بأفضل عرض سعر 💛</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">يسر للأثاث</div>
+  <p>© 2025 Yosr Furniture — جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- ADMIN TRIGGER -->
+<button class="admin-trigger" onclick="openAdmin()" title="لوحة التحكم">⚙️</button>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div class="admin-box">
+    <div class="admin-head">
+      <div class="admin-title">📋 الطلبات الواردة</div>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-body">
+      <div id="leads-list"></div>
+      <button class="admin-export" onclick="exportLeads()">⬇️ تحميل البيانات (CSV)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== CATALOG DATA =====
+// 👇 هنا بتضيف صورك وبياناتك — غير name وdesc وprice وimg
+const CATALOG = [
+  { cat:'غرف نوم', name:'غرفة نوم كلاسيك', desc:'خشب زان طبيعي، تشطيب لاكيه ناعم، 7 قطع', price:'من 18,000 ج', img:'' },
+  { cat:'غرف نوم', name:'غرفة نوم مودرن', desc:'خشب MDF عالي الجودة، تصميم عصري أنيق', price:'من 12,000 ج', img:'' },
+  { cat:'أوضة أطفال', name:'أوضة أطفال كاملة', desc:'ألوان زاهية، خامات آمنة، سرير + دولاب + مكتب', price:'من 8,500 ج', img:'' },
+  { cat:'صالون وركنة', name:'ركنة L فاخرة', desc:'قماش مخمل عالي الجودة، فوم كثافة 40، إطار خشب', price:'من 9,000 ج', img:'' },
+  { cat:'صالون وركنة', name:'صالون كلاسيك', desc:'كرسيين + كنبة 3 مقاعد، قماش لاكيه', price:'من 7,000 ج', img:'' },
+  { cat:'سفرة وانتريه', name:'سفرة 6 كراسي', desc:'خشب زان، تشطيب بوليستر، طاولة قابلة للتمديد', price:'من 6,500 ج', img:'' },
+  { cat:'سفرة وانتريه', name:'انتريه مودرن', desc:'وحدة استقبال كاملة، مرايا كبيرة، خشب MDF', price:'من 5,000 ج', img:'' },
+  { cat:'نيش وبوفيه', name:'نيش تلفزيون', desc:'تصميم مودرن، إضاءة LED، رفوف زجاج', price:'من 4,500 ج', img:'' },
+  { cat:'نيش وبوفيه', name:'بوفيه كلاسيك', desc:'خشب زان، زجاج مزخرف، 3 أدراج', price:'من 5,500 ج', img:'' },
+  { cat:'سراير فرداني', name:'سرير فرداني', desc:'خشب صلب، ارتفاع مريح، متوفر بأحجام مختلفة', price:'من 2,500 ج', img:'' },
+  { cat:'مطابخ', name:'مطبخ مودرن', desc:'ألوماتال عالي الجودة، كاونتر جرانيت، تصميم عصري', price:'من 25,000 ج', img:'' },
+  { cat:'أكسسوارات', name:'طقم إكسسوارات', desc:'شمعدانات + لوحات ديكور + مزهريات', price:'من 800 ج', img:'' },
+];
+
+const CATS = ['الكل', ...new Set(CATALOG.map(i=>i.cat))];
+let activeCat = 'الكل';
+let answers = { q1:'', q2:'' };
+let currentStep = 1;
+let leads = JSON.parse(localStorage.getItem('yosr_leads')||'[]');
+
+// Build filters
+const filtersEl = document.getElementById('filters');
+CATS.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'f-btn' + (c==='الكل'?' active':'');
+  b.textContent = c;
+  b.onclick = () => {
+    activeCat = c;
+    document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderCatalog();
+  };
+  filtersEl.appendChild(b);
+});
+
+function renderCatalog() {
+  const grid = document.getElementById('catalogGrid');
+  const items = activeCat==='الكل' ? CATALOG : CATALOG.filter(i=>i.cat===activeCat);
+  grid.innerHTML = items.map(item => `
+    <div class="c-card" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      ${item.img
+        ? `<img class="c-img" src="${item.img}" alt="${item.name}">`
+        : `<div class="c-placeholder"><div class="c-placeholder-icon">🪑</div><div class="c-placeholder-text">أضف صورة هنا</div></div>`
+      }
+      <div class="c-body">
+        <div class="c-cat">${item.cat}</div>
+        <div class="c-name">${item.name}</div>
+        <div class="c-desc">${item.desc}</div>
+        <div class="c-footer">
+          <div class="c-price">${item.price} <small>ج.م</small></div>
+          <button class="c-action">اسأل عنها</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+renderCatalog();
+
+// ===== FORM LOGIC =====
+function pickOpt(el, qId) {
+  const container = document.getElementById(qId);
+  container.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+  el.classList.add('picked');
+  answers[qId] = el.textContent.trim();
+}
+
+function updateProgress(step) {
+  for(let i=1;i<=3;i++) {
+    const el = document.getElementById('p'+i);
+    el.className = 'prog-step';
+    if(i < step) el.classList.add('done');
+    else if(i === step) el.classList.add('active');
+  }
+}
+
+function goNext(from) {
+  if(from===1 && !answers.q1) { alert('اختار نوع الأثاث الأول ✨'); return; }
+  if(from===2 && !answers.q2) { alert('اختار الميزانية الأول ✨'); return; }
+  document.getElementById('q'+from).classList.remove('show');
+  currentStep = from+1;
+  document.getElementById('q'+currentStep).classList.add('show');
+  updateProgress(currentStep);
+}
+
+function goBack(from) {
+  document.getElementById('q'+from).classList.remove('show');
+  currentStep = from-1;
+  document.getElementById('q'+currentStep).classList.add('show');
+  updateProgress(currentStep);
+}
+
+function submitForm() {
+  const phone = document.getElementById('phone').value.trim();
+  const name = document.getElementById('name').value.trim();
+  if(!phone || phone.length < 10) { alert('ادخل رقم تليفون صح ✨'); return; }
+  const lead = {
+    id: Date.now(),
+    phone, name: name||'غير محدد',
+    furniture: answers.q1 || 'غير محدد',
+    budget: answers.q2 || 'غير محدد',
+    date: new Date().toLocaleDateString('ar-EG'),
+    time: new Date().toLocaleTimeString('ar-EG', {hour:'2-digit',minute:'2-digit'})
+  };
+  leads.push(lead);
+  localStorage.setItem('yosr_leads', JSON.stringify(leads));
+  ['q1','q2','q3'].forEach(q=>document.getElementById(q).classList.remove('show'));
+  document.getElementById('successBox').classList.add('show');
+}
+
+// ===== ADMIN =====
+function openAdmin() {
+  renderLeads();
+  document.getElementById('admin-panel').classList.add('open');
+}
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+}
+function renderLeads() {
+  const el = document.getElementById('leads-list');
+  if(!leads.length) { el.innerHTML='<div class="no-leads">مفيش طلبات لسه 📭</div>'; return; }
+  el.innerHTML = leads.slice().reverse().map((l,i)=>`
+    <div class="lead-row">
+      <div class="lead-num">${leads.length-i}</div>
+      <div class="lead-info">
+        <div class="lead-phone">${l.phone}</div>
+        <div class="lead-details">الاسم: ${l.name} | الأثاث: ${l.furniture} | الميزانية: ${l.budget}</div>
+      </div>
+      <div class="lead-date">${l.date}<br>${l.time}</div>
+    </div>
+  `).join('');
+}
+function exportLeads() {
+  if(!leads.length) { alert('مفيش بيانات تحميلها'); return; }
+  const rows = [['الرقم','الاسم','التليفون','الأثاث','الميزانية','التاريخ']];
+  leads.forEach((l,i)=>rows.push([i+1,l.name,l.phone,l.furniture,l.budget,l.date]));
+  const csv = '\uFEFF' + rows.map(r=>r.join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download = 'yosr-leads.csv';
+  a.click();
+}
+document.getElementById('admin-panel').addEventListener('click', function(e){
+  if(e.target===this) closeAdmin();
+});
+</script>
+</body>
+</html>
